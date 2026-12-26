@@ -23,11 +23,11 @@ opencode/.config/opencode/service.json
 # Local scratch space for stow conflicts / one-off symlink experiments.
 stow-local/
 
-# Local-only sanitized originals. secrets/1password.md is documentation and is
-# committed on purpose; the sanitized Claude original is not.
+# Local-only sanitized originals (not part of any stow package).
 secrets/*
-!secrets/README.md
-!secrets/1password.md
+
+# pnpm-installed skill shim links
+agents/.agents/skills/pnpm-*
 
 # OAuth tokens and authenticated sessions
 gh/.config/gh/hosts.yml          # GitHub CLI OAuth tokens

@@ -43,6 +43,6 @@
 # resize-overlay-duration = 4s 200ms
 
 font-size = 12
-theme = catppuccin-mocha
+theme = Catppuccin Mocha
 keybind = ctrl+slash=text:/
 keybind = shift+ctrl+slash=text:?

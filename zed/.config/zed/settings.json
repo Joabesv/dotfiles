@@ -1,4 +1,8 @@
 {
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "base_keymap": "VSCode",
   "lsp": {
     "vtsls": {
       "settings": {

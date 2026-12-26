@@ -25,7 +25,7 @@ under `$HOME`. So `git/.config/git/config` becomes `~/.config/git/config`.
 | `fusuma`   | `~/.config/fusuma`              | Touchpad gesture shortcuts                       |
 | `zed`      | `~/.config/zed`                 | `settings.json`, `keymap.json`, `tasks.json`      |
 | `herdr`    | `~/.config/herdr`               | `config.toml` (UI prefs only)                    |
-| `opencode` | `~/.config/opencode`            | `opencode.json` (MCP servers), `skills/`          |
+| `opencode` | `~/.config/opencode`            | `skills/` (runtime `opencode.json` is generated from the private `Joabesv/workstation` repo) |
 | `claude`   | `~/.claude`                     | `settings.json` (sanitized — see below)          |
 | `agents`   | `~/.agents`                     | `AGENTS.md`, `skills/`, `.skill-lock.json`        |
 
@@ -58,7 +58,7 @@ on this machine were deliberately left out of it:
 `.gitignore` lists these by name as a second line of defence, so an accidental
 `git add -A` cannot commit them.
 
-Two files are **sanitized** rather than excluded:
+One file is **sanitized** rather than excluded:
 
 - `claude/.claude/settings.json` — the `autoMode.environment` block was removed.
   It described the private work repo, internal domains, a production bucket and
@@ -66,9 +66,11 @@ Two files are **sanitized** rather than excluded:
   configuration. Your original is preserved at `secrets/claude-settings.json`
   (gitignored). Bucket names in `autoMode.soft_deny` were generalised for the
   same reason.
-- `opencode/.config/opencode/opencode.json` — the Postgres `connectionString` now
-  reads `{env:OPENCODE_POSTGRES_URL}`. Set that variable in your shell to use the
-  `opencode-postgres` plugin.
+
+The runtime `~/.config/opencode/opencode.json` (machine paths, MCP servers and
+the Gmail OAuth client) is not tracked here. It is rendered by the private
+`Joabesv/workstation` repo from a template plus 1Password references. The
+Postgres `connectionString` in that template reads `{env:OPENCODE_POSTGRES_URL}`.
 
 ## Install
 
@@ -155,31 +157,27 @@ committing it — third-party skills run with full agent permissions.
 Prefer the `2password` CLI over raw `op`: it batches a task into one approval
 prompt, keeps values out of argv and out of the agent's context, and can inject
 them into a child process without plaintext ever touching disk. See
-[`secrets/1password.md`](secrets/1password.md).
+[`docs/1password.md`](docs/1password.md).
 
 ## What this repo is not
 
 This is declarative config, not a backup. Reproducing a machine still requires
 reinstalling software and restoring data that is deliberately not here:
 
-- **Packages** are not tracked. Nothing records the ~330 manually-installed apt
-  packages or the 15 flatpaks, so a fresh machine means re-deriving them:
-  ```bash
-  apt-mark showmanual > apt.txt
-  flatpak list --app > flatpak.txt
-  code --list-extensions > vscode-extensions.txt
-  ```
+- **Packages** are tracked in the private
+  [`Joabesv/workstation`](https://github.com/Joabesv/workstation) repo (apt,
+  flatpak, proto pins, AppImages and the bootstrap script).
 - **Editor extensions** are not tracked (VS Code and Zed keep their own cloud
   settings backup).
 - **Runtime state** stays out by design: `fish_variables`, `opencode/cli.json`,
   herdr logs and sockets, and the ~200 MB of Claude session history.
 - **Your projects in `~/dev/`** live in their own repositories and are backed up
   separately.
-- **Version pins** are not tracked. There is no `.tool-versions`, so asdf
-  resolves `java` to whatever was current. `proto` manages the other runtimes.
+- **Toolchain versions** are pinned in `~/.proto/.prototools` and mirrored in
+  the `workstation` repo.
 
-Secrets live in 1Password, never here — see [`secrets/1password.md`](secrets/1password.md)
-for which item each tool expects and the `op read` commands to restore them.
+Secrets live in 1Password, never here — see [`docs/1password.md`](docs/1password.md)
+for which item each tool expects and how the `workstation` repo restores them.
 
 ## Dependencies
 
