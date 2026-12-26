@@ -5,7 +5,6 @@ for path_entry in \
     "$HOME/.cargo/bin" \
     "$HOME/.local/bin" \
     "$HOME/go/bin" \
-    "$HOME/.bun/bin" \
     "$HOME/.asdf/shims" \
     "$HOME/.local/zed.app/bin" \
     "$HOME/.proto/bin"

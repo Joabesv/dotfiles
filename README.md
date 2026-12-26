@@ -139,7 +139,7 @@ Set these in your shell (not in this repo) if you use the corresponding feature:
 
 | Tool | Installed as | Notes |
 | --- | --- | --- |
-| [`2password`](https://github.com/kitlangton/2password) | `pnpm add -g 2password` | 1Password for coding agents: finds and injects secrets as `op://` references without exposing values. MIT. |
+| [`2password`](https://github.com/Joabesv/2password) | `pnpm add -g github:Joabesv/2password` | 1Password for coding agents (native Node.js fork, no Bun): finds and injects secrets as `op://` references without exposing values. MIT. |
 | `skills` CLI | `pnpm dlx skills` | Installs and updates the agent skills in `~/.agents/skills`. |
 
 Both are recorded in `~/.agents/.skill-lock.json` with their source repo and

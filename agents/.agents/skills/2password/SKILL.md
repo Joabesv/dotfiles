@@ -26,9 +26,9 @@ Each match appears once as `{ ref, title, kind }`, with `queries` when you asked
 ## Use credentials
 
 ```bash
-2password run --env "OPENAI_API_KEY=op://Personal/OpenAI API Key/credential" -- bun run dev
+2password run --env "OPENAI_API_KEY=op://Personal/OpenAI API Key/credential" -- pnpm dev
 2password env write .env.tpl "OPENAI_API_KEY=op://Personal/OpenAI API Key/credential" "STRIPE_KEY=op://Work/Stripe API Key/credential"
-2password env run .env.tpl -- bun run dev       # preferred: no plaintext on disk
+2password env run .env.tpl -- pnpm dev       # preferred: no plaintext on disk
 2password env resolve .env.tpl --output .env    # only when a real file is required (mode 0600)
 2password read "op://Personal/OpenAI API Key/credential"   # last resort: prints the value
 ```

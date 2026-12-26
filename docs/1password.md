@@ -47,13 +47,15 @@ Vault: `Personal` (the `nexus` vault is shared/work material).
 
 ## Use the `2password` CLI, not raw `op`
 
-[`2password`](https://github.com/kitlangton/2password) wraps `op` so agents work
+[`2password`](https://github.com/Joabesv/2password) wraps `op` so agents work
 with secrets without seeing them and batches a task into one approval prompt.
+This is the native Node.js 24+ fork (installed with
+`pnpm add -g github:Joabesv/2password`); no Bun is required.
 
 ```bash
 2password find github axiom copilot      # returns op:// refs, never values
 2password env write .env.tpl "REDIS_PASSWORD=op://Personal/<item>/password"
-2password env run .env.tpl -- bun dev   # plaintext never touches disk
+2password env run .env.tpl -- pnpm dev  # plaintext never touches disk
 2password create api-credential --title "Provider API Key" --vault Personal --stdin
 2password doctor                         # versions + setup; never prompts
 ```
