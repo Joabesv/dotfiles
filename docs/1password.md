@@ -49,7 +49,7 @@ Vault: `Personal` (the `nexus` vault is shared/work material).
 
 [`2password`](https://github.com/Joabesv/2password) wraps `op` so agents work
 with secrets without seeing them and batches a task into one approval prompt.
-This is the native Node.js 24+ fork (installed with
+This is the native Node.js 26+ fork (installed with
 `pnpm add -g github:Joabesv/2password`); no Bun is required.
 
 ```bash
