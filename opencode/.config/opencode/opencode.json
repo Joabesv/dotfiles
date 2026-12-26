@@ -6,35 +6,6 @@
       "type": "remote",
       "url": "https://mcp.railway.com"
     },
-    "cloudflare": {
-      "type": "remote",
-      "url": "https://mcp.cloudflare.com/mcp",
-      "enabled": true,
-      "oauth": {}
-    },
-    "cloudflare-docs": {
-      "type": "remote",
-      "url": "https://docs.mcp.cloudflare.com/mcp",
-      "enabled": true
-    },
-    "cloudflare-bindings": {
-      "type": "remote",
-      "url": "https://bindings.mcp.cloudflare.com/mcp",
-      "enabled": true,
-      "oauth": {}
-    },
-    "cloudflare-builds": {
-      "type": "remote",
-      "url": "https://builds.mcp.cloudflare.com/mcp",
-      "enabled": true,
-      "oauth": {}
-    },
-    "cloudflare-observability": {
-      "type": "remote",
-      "url": "https://observability.mcp.cloudflare.com/mcp",
-      "enabled": true,
-      "oauth": {}
-    },
     "yaak": {
       "type": "local",
       "command": [
@@ -48,6 +19,18 @@
     "axiom": {
       "type": "remote",
       "url": "https://mcp.axiom.co/mcp",
+      "enabled": true,
+      "oauth": {}
+    },
+    "ufabc-kb": {
+      "type": "local",
+      "command": ["/home/joabe/dev/ufabc-plugin/connectors/ufabc-kb/scripts/serve.sh"],
+      "environment": { "UFABC_KB": "/home/joabe/dev/ufabc-knowledge-base" },
+      "enabled": true
+    },
+    "gmail": {
+      "type": "remote",
+      "url": "https://gmailmcp.googleapis.com/mcp/v1",
       "enabled": true,
       "oauth": {}
     }

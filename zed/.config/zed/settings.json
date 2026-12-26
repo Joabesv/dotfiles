@@ -14,6 +14,12 @@
         }
       },
       "enable_lsp_tasks": true
+    },
+    "typescript-ls": {
+      "binary": {
+        "path": "/home/joabe/.local/share/tsrs/node_modules/.bin/tsrs",
+        "arguments": ["--lsp", "-stdio"]
+      }
     }
   },
   "cli_default_open_behavior": "existing_window",
@@ -151,7 +157,7 @@
         "oxlint",
         "oxfmt",
         "typescript-ls",
-        "!vtls",
+        "!vtsls",
         "!typescript-language-server"
       ],
       "format_on_save": "on",
@@ -170,7 +176,7 @@
         "oxlint",
         "oxfmt",
         "typescript-ls",
-        "!vtls",
+        "!vtsls",
         "!typescript-language-server"
       ],
      "format_on_save": "on",

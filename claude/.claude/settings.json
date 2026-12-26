@@ -11,7 +11,17 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash '$HOME/.claude/hooks/herdr-agent-state.sh' session",
+            "command": "bash \"$HOME/.claude/hooks/herdr-agent-state.sh\" session",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '/home/joabe/.claude/hooks/herdr-agent-state.sh' session",
             "timeout": 10
           }
         ]
@@ -27,7 +37,10 @@
   "enabledPlugins": {
     "ponytail@ponytail": true,
     "mattpocock-skills@claude-plugins-official": true,
-    "cloudflare@cloudflare": true
+    "cloudflare@cloudflare": true,
+    "frontend-design@anthropic-plugin-directory": true,
+    "ufabc@ufabc": true,
+    "ufabc-kb@ufabc": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -40,6 +53,12 @@
       "source": {
         "source": "github",
         "repo": "cloudflare/skills"
+      }
+    },
+    "ufabc": {
+      "source": {
+        "source": "github",
+        "repo": "Joabesv/ufabc-plugin"
       }
     }
   },
@@ -83,5 +102,12 @@
       "**Org-specific CLIs**: railway, squarecloud (seen in existing soft_deny rules, scoped to this project's deploy targets)",
       "Routine actions under this repo's apps/* and packages/* prefixes (build, dev, lint, test, tsc) are standard development workflow per package.json scripts"
     ]
+  },
+  "pluginConfigs": {
+    "ufabc-kb@ufabc": {
+      "options": {
+        "kb_dir": "/home/joabe/dev/ufabc-knowledge-base"
+      }
+    }
   }
 }
